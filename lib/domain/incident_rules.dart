@@ -342,6 +342,19 @@ DeadlineAssessment assessDeadline({
     );
   }
 
+  // An "within N hours" rule with no usable N cannot give a deadline. Never
+  // fall through to occurredAt + 0h — that reads as "immediate" and marks the
+  // incident overdue the instant it is logged, from a rule flagged verified.
+  // Treat it as a rule still to be set, shown as DRAFT.
+  if (rule.kind == DeadlineKind.offsetHours &&
+      (rule.hours == null || rule.hours! <= 0)) {
+    return DeadlineAssessment(
+      status: DeadlineStatus.needsRule,
+      rule: rule,
+      draft: true,
+    );
+  }
+
   final DateTime deadline = rule.kind == DeadlineKind.immediate
       ? occurredAt
       : occurredAt.add(Duration(hours: rule.hours ?? 0));

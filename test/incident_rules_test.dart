@@ -135,4 +135,43 @@ void main() {
       expect(a.status, DeadlineStatus.noDeadline);
     });
   });
+
+  group('an "within N hours" rule with no usable N never guesses a deadline', () {
+    DeadlineRule offset(int? hours) => DeadlineRule(
+      kind: DeadlineKind.offsetHours,
+      hours: hours,
+      text: 'Within N hours',
+      source: 'x',
+      sourceDate: '2026-12-29',
+      verified: true, // even a "verified" rule must not fabricate a deadline
+    );
+
+    test(
+      'missing hours -> needs a rule, DRAFT, no deadline (not occurredAt)',
+      () {
+        final a = assessDeadline(
+          occurredAt: occurred,
+          rule: offset(null),
+          now: occurred.add(const Duration(hours: 1)),
+        );
+        // Before the fix this fell through to occurredAt + 0h = 08:00 and read as
+        // overdue from a verified rule.
+        expect(a.status, DeadlineStatus.needsRule);
+        expect(a.draft, isTrue);
+        expect(a.deadline, isNull);
+      },
+    );
+
+    test('zero or negative hours -> needs a rule, not an instant deadline', () {
+      for (final h in [0, -5]) {
+        final a = assessDeadline(
+          occurredAt: occurred,
+          rule: offset(h),
+          now: occurred.add(const Duration(hours: 1)),
+        );
+        expect(a.status, DeadlineStatus.needsRule, reason: 'hours=$h');
+        expect(a.deadline, isNull, reason: 'hours=$h');
+      }
+    });
+  });
 }

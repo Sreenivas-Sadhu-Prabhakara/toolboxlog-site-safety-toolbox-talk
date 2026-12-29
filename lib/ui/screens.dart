@@ -734,6 +734,20 @@ class _RuleEditPageState extends State<RuleEditPage> {
             FilledButton(
               onPressed: () async {
                 final hours = int.tryParse(_hours.text.trim());
+                if (_rule.kind == DeadlineKind.offsetHours &&
+                    (hours == null || hours <= 0)) {
+                  ScaffoldMessenger.of(context)
+                    ..clearSnackBars()
+                    ..showSnackBar(
+                      const SnackBar(
+                        content: Text(
+                          'Enter the number of hours as a whole number, '
+                          '1 or more.',
+                        ),
+                      ),
+                    );
+                  return;
+                }
                 final next = _rule.copyWith(
                   hours: _rule.kind == DeadlineKind.offsetHours ? hours : null,
                   clearHours: _rule.kind != DeadlineKind.offsetHours,

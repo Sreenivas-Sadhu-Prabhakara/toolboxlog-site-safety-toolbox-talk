@@ -54,7 +54,7 @@ The project layout follows the Open MSME Flutter convention: pure-Dart logic in 
 - **It does not capture photos, thumbprints or GPS.** Attendance is recorded by name from the roster. Keep your signed or thumbprinted paper sheets as the biometric evidence; the app lets you note where they are filed.
 - **It does not sync between devices** and has no server. The register lives on one device. There is no cloud backup — copy the CSHP file out as your backup, and if the device is lost or wiped the register goes with it.
 - **It makes no network calls.** All data — worker names, site IDs, incident records — stays on the device. That data is readable by anyone with access to this device and the app; no identifier is sent anywhere or written to any filename.
-- **It is not an accounting, payroll or legal-advice tool.** The Philippine daily non-compliance fine (PHP 100,000 under DO 252-25) is shown only as reference context, not calculated.
+- **It is not an accounting, payroll or legal-advice tool.** It does not calculate or display the Philippine daily non-compliance fine (PHP 100,000 under DO 252-25) or any other penalty; that figure is named here only to point you to the current rules.
 
 ## License
 

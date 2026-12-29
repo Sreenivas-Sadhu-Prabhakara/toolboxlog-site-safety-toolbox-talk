@@ -97,6 +97,13 @@ String _dt(DateTime t) =>
     '${t.minute.toString().padLeft(2, '0')}';
 
 String _statusLine(DeadlineAssessment a) {
+  // "Report at once" has no clock to score a report against, so it is shown as
+  // reported, not "on time" or "late" (see statusLabel in ui/common.dart).
+  if (a.rule.kind == DeadlineKind.immediate &&
+      (a.status == DeadlineStatus.reportedOnTime ||
+          a.status == DeadlineStatus.reportedLate)) {
+    return 'reported — immediate report required; confirm it was without delay';
+  }
   final tail = a.deadline == null ? '' : ' (due ${_dt(a.deadline!)})';
   switch (a.status) {
     case DeadlineStatus.needsRule:

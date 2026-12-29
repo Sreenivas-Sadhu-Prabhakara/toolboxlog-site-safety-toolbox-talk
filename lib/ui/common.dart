@@ -15,6 +15,14 @@ String fmtDateTime(DateTime t) =>
   DeadlineAssessment a,
   ColorScheme scheme,
 ) {
+  // "Report at once" has no clock to score against, so a recorded report is
+  // shown as reported — never as "on time" or "late". A report can never equal
+  // the instant of the event, so a clock test would always read "late".
+  if (a.rule.kind == DeadlineKind.immediate &&
+      (a.status == DeadlineStatus.reportedOnTime ||
+          a.status == DeadlineStatus.reportedLate)) {
+    return (label: 'reported', color: scheme.onSurfaceVariant);
+  }
   switch (a.status) {
     case DeadlineStatus.needsRule:
       return (label: 'DEADLINE NOT SET', color: AppTheme.draftInk);
