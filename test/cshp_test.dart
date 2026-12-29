@@ -25,15 +25,18 @@ void main() {
   test('an overdue incident shows loudly in the file and the summary', () {
     var r = Register(jurisdiction: Jurisdiction.india);
     r = r.append(
-        incidentEvent(
-          occurredAt: t0,
-          category: IncidentCategory.dangerousOccurrence,
-          description: 'Crane near power line',
-          jurisdiction: Jurisdiction.india,
-          ruleSnapshot: r.params
-              .ruleFor(Jurisdiction.india, IncidentCategory.dangerousOccurrence),
+      incidentEvent(
+        occurredAt: t0,
+        category: IncidentCategory.dangerousOccurrence,
+        description: 'Crane near power line',
+        jurisdiction: Jurisdiction.india,
+        ruleSnapshot: r.params.ruleFor(
+          Jurisdiction.india,
+          IncidentCategory.dangerousOccurrence,
         ),
-        t0);
+      ),
+      t0,
+    );
     final now = DateTime(2026, 6, 2); // well past the 12h deadline
     final text = compileCshp(r, now);
     expect(text, contains('OVERDUE'));
@@ -45,20 +48,22 @@ void main() {
   test('a Philippine incident is counted as DRAFT, not overdue', () {
     var r = Register(jurisdiction: Jurisdiction.philippines);
     r = r.append(
-        incidentEvent(
-          occurredAt: t0,
-          category: IncidentCategory.death,
-          description: 'Scaffold collapse',
-          jurisdiction: Jurisdiction.philippines,
-          ruleSnapshot:
-              r.params.ruleFor(Jurisdiction.philippines, IncidentCategory.death),
+      incidentEvent(
+        occurredAt: t0,
+        category: IncidentCategory.death,
+        description: 'Scaffold collapse',
+        jurisdiction: Jurisdiction.philippines,
+        ruleSnapshot: r.params.ruleFor(
+          Jurisdiction.philippines,
+          IncidentCategory.death,
         ),
-        t0);
+      ),
+      t0,
+    );
     final s = SafetySummary.of(r, DateTime(2027, 1, 1));
     expect(s.incidentsDraft, 1);
     expect(s.incidentsOverdue, 0); // never invents a deadline to judge against
-    expect(compileCshp(r, DateTime(2027, 1, 1)),
-        contains('DEADLINE NOT SET'));
+    expect(compileCshp(r, DateTime(2027, 1, 1)), contains('DEADLINE NOT SET'));
   });
 
   test('a tampered log is called out in the file', () {

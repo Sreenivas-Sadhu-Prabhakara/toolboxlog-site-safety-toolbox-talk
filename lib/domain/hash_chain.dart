@@ -64,11 +64,11 @@ String hashEntry({
 /// The outcome of re-walking a chain.
 class ChainResult {
   const ChainResult.ok(this.length)
-      : intact = true,
-        brokenIndex = null,
-        reason = null;
+    : intact = true,
+      brokenIndex = null,
+      reason = null;
   const ChainResult.broken(this.brokenIndex, this.reason, this.length)
-      : intact = false;
+    : intact = false;
 
   /// True when every entry's hash and back-link agree.
   final bool intact;
@@ -112,11 +112,17 @@ ChainResult verifyChain(List<ChainLink> links) {
     final link = links[i];
     if (link.index != i) {
       return ChainResult.broken(
-          i, 'entry is numbered ${link.index}, should be $i', links.length);
+        i,
+        'entry is numbered ${link.index}, should be $i',
+        links.length,
+      );
     }
     if (link.prevHash != expectedPrev) {
       return ChainResult.broken(
-          i, 'its back-link does not match the entry before it', links.length);
+        i,
+        'its back-link does not match the entry before it',
+        links.length,
+      );
     }
     final recomputed = hashEntry(
       index: i,
@@ -127,7 +133,10 @@ ChainResult verifyChain(List<ChainLink> links) {
     );
     if (recomputed != link.hash) {
       return ChainResult.broken(
-          i, 'its contents were changed after it was recorded', links.length);
+        i,
+        'its contents were changed after it was recorded',
+        links.length,
+      );
     }
     expectedPrev = link.hash;
   }

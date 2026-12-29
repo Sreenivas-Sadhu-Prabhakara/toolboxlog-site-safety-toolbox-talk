@@ -88,7 +88,8 @@ class SafetySummary {
   }
 }
 
-String _d(DateTime t) => '${t.year.toString().padLeft(4, '0')}-'
+String _d(DateTime t) =>
+    '${t.year.toString().padLeft(4, '0')}-'
     '${t.month.toString().padLeft(2, '0')}-${t.day.toString().padLeft(2, '0')}';
 
 String _dt(DateTime t) =>
@@ -127,19 +128,27 @@ String compileCshp(Register register, DateTime now) {
   b.writeln('prescribed government CSHP form. Check it against the current');
   b.writeln('official form before you file:');
   b.writeln('  - Philippines: RA 11058, Department Order 252-25, and for');
-  b.writeln('    construction Department Order 13 s.1998. Since March 2026 the');
+  b.writeln(
+    '    construction Department Order 13 s.1998. Since March 2026 the',
+  );
   b.writeln('    CSHP is filed online with DOLE before work starts (free).');
-  b.writeln('  - India: the OSH Code and your State\'s OSH rules (the BOCW Act');
+  b.writeln(
+    '  - India: the OSH Code and your State\'s OSH rules (the BOCW Act',
+  );
   b.writeln('    1996 is repealed).');
   b.writeln();
-  b.writeln('Project: ${register.projectName.isEmpty ? "(unnamed)" : register.projectName}');
+  b.writeln(
+    'Project: ${register.projectName.isEmpty ? "(unnamed)" : register.projectName}',
+  );
   b.writeln('Jurisdiction selected: ${register.jurisdiction.label}');
   b.writeln();
 
   b.writeln('REGISTER INTEGRITY');
   b.writeln('-' * 60);
   if (chain.intact) {
-    b.writeln('OK — all ${chain.length} entries verify against the hash chain.');
+    b.writeln(
+      'OK — all ${chain.length} entries verify against the hash chain.',
+    );
   } else {
     b.writeln('*** BROKEN at entry ${chain.brokenIndex}: ${chain.reason}. ***');
     b.writeln('*** The register was changed after it was recorded. Do not');
@@ -157,30 +166,40 @@ String compileCshp(Register register, DateTime now) {
 
   _section(b, 'TOOLBOX TALKS', state.talks.length, () {
     for (final t in state.talks) {
-      b.writeln('  - ${_d(t.heldOn)}: ${t.topic} '
-          '(by ${t.conductedBy}, ${t.attendeeIds.length} attended)');
-      if (t.evidenceNote.isNotEmpty) b.writeln('      evidence: ${t.evidenceNote}');
+      b.writeln(
+        '  - ${_d(t.heldOn)}: ${t.topic} '
+        '(by ${t.conductedBy}, ${t.attendeeIds.length} attended)',
+      );
+      if (t.evidenceNote.isNotEmpty) {
+        b.writeln('      evidence: ${t.evidenceNote}');
+      }
     }
   });
 
   _section(b, 'PPE ISSUED', state.ppeIssues.length, () {
     for (final p in state.ppeIssues) {
-      b.writeln('  - ${_d(p.issuedOn)}: ${p.quantity} x ${p.item} '
-          'to ${state.workerLabel(p.workerId)}');
+      b.writeln(
+        '  - ${_d(p.issuedOn)}: ${p.quantity} x ${p.item} '
+        'to ${state.workerLabel(p.workerId)}',
+      );
     }
   });
 
   _section(b, 'INDUCTIONS', state.inductions.length, () {
     for (final i in state.inductions) {
-      b.writeln('  - ${_d(i.inductedOn)}: ${state.workerLabel(i.workerId)} '
-          '(by ${i.conductedBy})');
+      b.writeln(
+        '  - ${_d(i.inductedOn)}: ${state.workerLabel(i.workerId)} '
+        '(by ${i.conductedBy})',
+      );
     }
   });
 
   _section(b, 'NEAR-MISSES', state.nearMisses.length, () {
     for (final n in state.nearMisses) {
-      b.writeln('  - ${_d(n.occurredAt)}: ${n.description}'
-          '${n.location.isEmpty ? '' : ' @ ${n.location}'}');
+      b.writeln(
+        '  - ${_d(n.occurredAt)}: ${n.description}'
+        '${n.location.isEmpty ? '' : ' @ ${n.location}'}',
+      );
     }
   });
 
@@ -192,18 +211,24 @@ String compileCshp(Register register, DateTime now) {
   } else {
     for (final i in state.incidents) {
       final a = state.assess(i);
-      b.writeln('  - ${_dt(i.occurredAt)} [${i.category.label}]'
-          '${i.location.isEmpty ? '' : ' @ ${i.location}'}');
+      b.writeln(
+        '  - ${_dt(i.occurredAt)} [${i.category.label}]'
+        '${i.location.isEmpty ? '' : ' @ ${i.location}'}',
+      );
       b.writeln('      ${i.description}');
       b.writeln('      status: ${_statusLine(a)}${a.draft ? '  (DRAFT)' : ''}');
       b.writeln('      rule: ${a.rule.text}');
       if (a.rule.source.isNotEmpty) {
-        b.writeln('      source: ${a.rule.source} (checked ${a.rule.sourceDate})');
+        b.writeln(
+          '      source: ${a.rule.source} (checked ${a.rule.sourceDate})',
+        );
       }
       final report = state.earliestReport(i.entryIndex);
       if (report != null) {
-        b.writeln('      reported: ${_dt(report.reportedAt)}'
-            '${report.formRef.isEmpty ? '' : ' (${report.formRef})'}');
+        b.writeln(
+          '      reported: ${_dt(report.reportedAt)}'
+          '${report.formRef.isEmpty ? '' : ' (${report.formRef})'}',
+        );
       }
     }
   }

@@ -50,22 +50,22 @@ class RegisterEntry {
   final Map<String, Object?> data;
 
   ChainLink get chainLink => ChainLink(
-        index: index,
-        prevHash: prevHash,
-        hash: hash,
-        kind: kind,
-        recordedAtIso: recordedAt.toIso8601String(),
-        data: data,
-      );
+    index: index,
+    prevHash: prevHash,
+    hash: hash,
+    kind: kind,
+    recordedAtIso: recordedAt.toIso8601String(),
+    data: data,
+  );
 
   Map<String, Object?> toJson() => <String, Object?>{
-        'index': index,
-        'kind': kind,
-        'recordedAt': recordedAt.toIso8601String(),
-        'prevHash': prevHash,
-        'hash': hash,
-        'data': data,
-      };
+    'index': index,
+    'kind': kind,
+    'recordedAt': recordedAt.toIso8601String(),
+    'prevHash': prevHash,
+    'hash': hash,
+    'data': data,
+  };
 
   /// Reads an entry back. Throws [FormatException] on a record that is missing
   /// a chain field or is the wrong shape — a damaged register must be refused
@@ -125,13 +125,12 @@ class Register {
     Jurisdiction? jurisdiction,
     DeadlineParams? params,
     List<RegisterEntry>? entries,
-  }) =>
-      Register(
-        projectName: projectName ?? this.projectName,
-        jurisdiction: jurisdiction ?? this.jurisdiction,
-        params: params ?? this.params,
-        entries: entries ?? this.entries,
-      );
+  }) => Register(
+    projectName: projectName ?? this.projectName,
+    jurisdiction: jurisdiction ?? this.jurisdiction,
+    params: params ?? this.params,
+    entries: entries ?? this.entries,
+  );
 
   /// Appends [event], chaining it onto the last entry. Returns the new
   /// register; the log only ever grows.
@@ -158,19 +157,18 @@ class Register {
   }
 
   /// Re-walks the hash chain to prove nothing was changed after the fact.
-  ChainResult verify() =>
-      verifyChain(entries.map((e) => e.chainLink).toList());
+  ChainResult verify() => verifyChain(entries.map((e) => e.chainLink).toList());
 
   /// Replays the log into the lists the app shows.
   RegisterState replay(DateTime now) => RegisterState.fromEntries(entries, now);
 
   Map<String, Object?> toJson() => <String, Object?>{
-        'formatVersion': registerFormatVersion,
-        'projectName': projectName,
-        'jurisdiction': jurisdiction.code,
-        'params': params.toJson(),
-        'entries': entries.map((e) => e.toJson()).toList(),
-      };
+    'formatVersion': registerFormatVersion,
+    'projectName': projectName,
+    'jurisdiction': jurisdiction.code,
+    'params': params.toJson(),
+    'entries': entries.map((e) => e.toJson()).toList(),
+  };
 
   /// Reads a register back. Throws [FormatException] on a damaged document, so
   /// the caller can refuse it instead of silently showing an empty register
@@ -183,10 +181,13 @@ class Register {
     if (rawEntries is! List) {
       throw const FormatException('the register file has no entries list');
     }
-    final entries =
-        rawEntries.map(RegisterEntry.fromJson).toList(growable: false);
+    final entries = rawEntries
+        .map(RegisterEntry.fromJson)
+        .toList(growable: false);
     return Register(
-      projectName: raw['projectName'] is String ? raw['projectName'] as String : '',
+      projectName: raw['projectName'] is String
+          ? raw['projectName'] as String
+          : '',
       jurisdiction: Jurisdiction.fromCode(raw['jurisdiction'] as String?),
       params: DeadlineParams.fromJson(raw['params']),
       entries: entries,
@@ -221,13 +222,12 @@ PendingEvent workerEvent({
   required String name,
   String trade = '',
   String idRef = '',
-}) =>
-    PendingEvent(Kinds.worker, <String, Object?>{
-      'workerId': _req('workerId', workerId),
-      'name': _req('name', name),
-      'trade': trade.trim(),
-      'idRef': idRef.trim(),
-    });
+}) => PendingEvent(Kinds.worker, <String, Object?>{
+  'workerId': _req('workerId', workerId),
+  'name': _req('name', name),
+  'trade': trade.trim(),
+  'idRef': idRef.trim(),
+});
 
 /// Records one toolbox talk and who attended (by worker id).
 PendingEvent toolboxTalkEvent({
@@ -236,14 +236,13 @@ PendingEvent toolboxTalkEvent({
   required String conductedBy,
   required List<String> attendeeIds,
   String evidenceNote = '',
-}) =>
-    PendingEvent(Kinds.toolboxTalk, <String, Object?>{
-      'heldOn': heldOn.toIso8601String(),
-      'topic': _req('topic', topic),
-      'conductedBy': _req('conductedBy', conductedBy),
-      'attendeeIds': List<String>.from(attendeeIds),
-      'evidenceNote': evidenceNote.trim(),
-    });
+}) => PendingEvent(Kinds.toolboxTalk, <String, Object?>{
+  'heldOn': heldOn.toIso8601String(),
+  'topic': _req('topic', topic),
+  'conductedBy': _req('conductedBy', conductedBy),
+  'attendeeIds': List<String>.from(attendeeIds),
+  'evidenceNote': evidenceNote.trim(),
+});
 
 /// Records PPE issued to a worker. [quantity] is a validated whole count.
 PendingEvent ppeIssueEvent({
@@ -269,13 +268,12 @@ PendingEvent inductionEvent({
   required DateTime inductedOn,
   required String conductedBy,
   String topics = '',
-}) =>
-    PendingEvent(Kinds.induction, <String, Object?>{
-      'workerId': _req('workerId', workerId),
-      'inductedOn': inductedOn.toIso8601String(),
-      'conductedBy': _req('conductedBy', conductedBy),
-      'topics': topics.trim(),
-    });
+}) => PendingEvent(Kinds.induction, <String, Object?>{
+  'workerId': _req('workerId', workerId),
+  'inductedOn': inductedOn.toIso8601String(),
+  'conductedBy': _req('conductedBy', conductedBy),
+  'topics': topics.trim(),
+});
 
 /// Records a near-miss (no statutory deadline, but kept for the record).
 PendingEvent nearMissEvent({
@@ -283,13 +281,12 @@ PendingEvent nearMissEvent({
   required String description,
   String location = '',
   String reportedBy = '',
-}) =>
-    PendingEvent(Kinds.nearMiss, <String, Object?>{
-      'occurredAt': occurredAt.toIso8601String(),
-      'description': _req('description', description),
-      'location': location.trim(),
-      'reportedBy': reportedBy.trim(),
-    });
+}) => PendingEvent(Kinds.nearMiss, <String, Object?>{
+  'occurredAt': occurredAt.toIso8601String(),
+  'description': _req('description', description),
+  'location': location.trim(),
+  'reportedBy': reportedBy.trim(),
+});
 
 /// Records an incident, snapshotting the deadline rule *in force now* so a
 /// later edit to the rule table cannot change this incident's deadline.
@@ -301,16 +298,15 @@ PendingEvent incidentEvent({
   required DeadlineRule ruleSnapshot,
   String location = '',
   String injuredWorkerId = '',
-}) =>
-    PendingEvent(Kinds.incident, <String, Object?>{
-      'occurredAt': occurredAt.toIso8601String(),
-      'category': category.code,
-      'description': _req('description', description),
-      'location': location.trim(),
-      'injuredWorkerId': injuredWorkerId.trim(),
-      'jurisdiction': jurisdiction.code,
-      'rule': ruleSnapshot.toJson(),
-    });
+}) => PendingEvent(Kinds.incident, <String, Object?>{
+  'occurredAt': occurredAt.toIso8601String(),
+  'category': category.code,
+  'description': _req('description', description),
+  'location': location.trim(),
+  'injuredWorkerId': injuredWorkerId.trim(),
+  'jurisdiction': jurisdiction.code,
+  'rule': ruleSnapshot.toJson(),
+});
 
 /// Records that an incident was reported to the authority.
 PendingEvent incidentReportEvent({
@@ -318,13 +314,12 @@ PendingEvent incidentReportEvent({
   required DateTime reportedAt,
   String formRef = '',
   String note = '',
-}) =>
-    PendingEvent(Kinds.incidentReport, <String, Object?>{
-      'incidentIndex': incidentIndex,
-      'reportedAt': reportedAt.toIso8601String(),
-      'formRef': formRef.trim(),
-      'note': note.trim(),
-    });
+}) => PendingEvent(Kinds.incidentReport, <String, Object?>{
+  'incidentIndex': incidentIndex,
+  'reportedAt': reportedAt.toIso8601String(),
+  'formRef': formRef.trim(),
+  'note': note.trim(),
+});
 
 /// Supersedes an earlier entry (a mistake). The old entry stays in the log,
 /// hashed and visible; replay drops it from the active views.
@@ -492,7 +487,8 @@ class RegisterState {
 
   /// Shows a worker as the roster name, or a clear marker when the id is not on
   /// the roster — never a blank that reads as "nobody".
-  String workerLabel(String id) => workerById(id)?.name ?? '[removed worker $id]';
+  String workerLabel(String id) =>
+      workerById(id)?.name ?? '[removed worker $id]';
 
   /// The earliest report against an incident, or `null`.
   IncidentReport? earliestReport(int incidentIndex) {
@@ -504,14 +500,13 @@ class RegisterState {
   }
 
   DeadlineAssessment assess(Incident incident) => assessDeadline(
-        occurredAt: incident.occurredAt,
-        rule: incident.rule,
-        reportedAt: earliestReport(incident.entryIndex)?.reportedAt,
-        now: now,
-      );
+    occurredAt: incident.occurredAt,
+    rule: incident.rule,
+    reportedAt: earliestReport(incident.entryIndex)?.reportedAt,
+    now: now,
+  );
 
-  static RegisterState fromEntries(
-      List<RegisterEntry> entries, DateTime now) {
+  static RegisterState fromEntries(List<RegisterEntry> entries, DateTime now) {
     final voided = <int>{};
     for (final e in entries) {
       if (e.kind == Kinds.voided) {
@@ -543,65 +538,76 @@ class RegisterState {
             entryIndex: e.index,
           );
         case Kinds.toolboxTalk:
-          talks.add(ToolboxTalk(
-            entryIndex: e.index,
-            recordedAt: e.recordedAt,
-            heldOn: _date(d['heldOn']),
-            topic: d['topic'] as String? ?? '',
-            conductedBy: d['conductedBy'] as String? ?? '',
-            attendeeIds: (d['attendeeIds'] as List?)
-                    ?.whereType<String>()
-                    .toList() ??
-                const <String>[],
-            evidenceNote: d['evidenceNote'] as String? ?? '',
-          ));
+          talks.add(
+            ToolboxTalk(
+              entryIndex: e.index,
+              recordedAt: e.recordedAt,
+              heldOn: _date(d['heldOn']),
+              topic: d['topic'] as String? ?? '',
+              conductedBy: d['conductedBy'] as String? ?? '',
+              attendeeIds:
+                  (d['attendeeIds'] as List?)?.whereType<String>().toList() ??
+                  const <String>[],
+              evidenceNote: d['evidenceNote'] as String? ?? '',
+            ),
+          );
         case Kinds.ppeIssue:
-          ppe.add(PpeIssue(
-            entryIndex: e.index,
-            workerId: d['workerId'] as String? ?? '',
-            item: d['item'] as String? ?? '',
-            quantity: d['quantity'] is int ? d['quantity'] as int : 0,
-            issuedOn: _date(d['issuedOn']),
-          ));
+          ppe.add(
+            PpeIssue(
+              entryIndex: e.index,
+              workerId: d['workerId'] as String? ?? '',
+              item: d['item'] as String? ?? '',
+              quantity: d['quantity'] is int ? d['quantity'] as int : 0,
+              issuedOn: _date(d['issuedOn']),
+            ),
+          );
         case Kinds.induction:
-          inductions.add(Induction(
-            entryIndex: e.index,
-            workerId: d['workerId'] as String? ?? '',
-            inductedOn: _date(d['inductedOn']),
-            conductedBy: d['conductedBy'] as String? ?? '',
-            topics: d['topics'] as String? ?? '',
-          ));
+          inductions.add(
+            Induction(
+              entryIndex: e.index,
+              workerId: d['workerId'] as String? ?? '',
+              inductedOn: _date(d['inductedOn']),
+              conductedBy: d['conductedBy'] as String? ?? '',
+              topics: d['topics'] as String? ?? '',
+            ),
+          );
         case Kinds.nearMiss:
-          nearMisses.add(NearMiss(
-            entryIndex: e.index,
-            recordedAt: e.recordedAt,
-            occurredAt: _date(d['occurredAt']),
-            description: d['description'] as String? ?? '',
-            location: d['location'] as String? ?? '',
-            reportedBy: d['reportedBy'] as String? ?? '',
-          ));
+          nearMisses.add(
+            NearMiss(
+              entryIndex: e.index,
+              recordedAt: e.recordedAt,
+              occurredAt: _date(d['occurredAt']),
+              description: d['description'] as String? ?? '',
+              location: d['location'] as String? ?? '',
+              reportedBy: d['reportedBy'] as String? ?? '',
+            ),
+          );
         case Kinds.incident:
-          incidents.add(Incident(
-            entryIndex: e.index,
-            recordedAt: e.recordedAt,
-            occurredAt: _date(d['occurredAt']),
-            category: IncidentCategory.fromCode(d['category'] as String?),
-            description: d['description'] as String? ?? '',
-            location: d['location'] as String? ?? '',
-            injuredWorkerId: d['injuredWorkerId'] as String? ?? '',
-            jurisdiction: Jurisdiction.fromCode(d['jurisdiction'] as String?),
-            rule: DeadlineRule.fromJson(d['rule']),
-          ));
+          incidents.add(
+            Incident(
+              entryIndex: e.index,
+              recordedAt: e.recordedAt,
+              occurredAt: _date(d['occurredAt']),
+              category: IncidentCategory.fromCode(d['category'] as String?),
+              description: d['description'] as String? ?? '',
+              location: d['location'] as String? ?? '',
+              injuredWorkerId: d['injuredWorkerId'] as String? ?? '',
+              jurisdiction: Jurisdiction.fromCode(d['jurisdiction'] as String?),
+              rule: DeadlineRule.fromJson(d['rule']),
+            ),
+          );
         case Kinds.incidentReport:
           final target = d['incidentIndex'];
           if (target is! int) break;
-          (reports[target] ??= <IncidentReport>[]).add(IncidentReport(
-            entryIndex: e.index,
-            incidentIndex: target,
-            reportedAt: _date(d['reportedAt']),
-            formRef: d['formRef'] as String? ?? '',
-            note: d['note'] as String? ?? '',
-          ));
+          (reports[target] ??= <IncidentReport>[]).add(
+            IncidentReport(
+              entryIndex: e.index,
+              incidentIndex: target,
+              reportedAt: _date(d['reportedAt']),
+              formRef: d['formRef'] as String? ?? '',
+              note: d['note'] as String? ?? '',
+            ),
+          );
       }
     }
 

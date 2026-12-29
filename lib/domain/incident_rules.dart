@@ -25,9 +25,10 @@ enum Jurisdiction {
   final String code;
   final String label;
 
-  static Jurisdiction fromCode(String? code) =>
-      Jurisdiction.values.firstWhere((j) => j.code == code,
-          orElse: () => Jurisdiction.india);
+  static Jurisdiction fromCode(String? code) => Jurisdiction.values.firstWhere(
+    (j) => j.code == code,
+    orElse: () => Jurisdiction.india,
+  );
 }
 
 /// The kinds of event a safety officer logs. Only the first three carry a
@@ -44,9 +45,8 @@ enum IncidentCategory {
   final String code;
   final String label;
 
-  static IncidentCategory fromCode(String? code) =>
-      IncidentCategory.values.firstWhere((c) => c.code == code,
-          orElse: () => IncidentCategory.other);
+  static IncidentCategory fromCode(String? code) => IncidentCategory.values
+      .firstWhere((c) => c.code == code, orElse: () => IncidentCategory.other);
 }
 
 /// How a deadline is expressed.
@@ -103,37 +103,39 @@ class DeadlineRule {
     String? source,
     String? sourceDate,
     bool? verified,
-  }) =>
-      DeadlineRule(
-        kind: kind ?? this.kind,
-        hours: clearHours ? null : (hours ?? this.hours),
-        text: text ?? this.text,
-        source: source ?? this.source,
-        sourceDate: sourceDate ?? this.sourceDate,
-        verified: verified ?? this.verified,
-      );
+  }) => DeadlineRule(
+    kind: kind ?? this.kind,
+    hours: clearHours ? null : (hours ?? this.hours),
+    text: text ?? this.text,
+    source: source ?? this.source,
+    sourceDate: sourceDate ?? this.sourceDate,
+    verified: verified ?? this.verified,
+  );
 
   Map<String, Object?> toJson() => <String, Object?>{
-        'kind': kind.name,
-        if (hours != null) 'hours': hours,
-        'text': text,
-        'source': source,
-        'sourceDate': sourceDate,
-        'verified': verified,
-      };
+    'kind': kind.name,
+    if (hours != null) 'hours': hours,
+    'text': text,
+    'source': source,
+    'sourceDate': sourceDate,
+    'verified': verified,
+  };
 
   static DeadlineRule fromJson(Object? raw) {
     if (raw is! Map) return const DeadlineRule.unknownFallback();
     final kind = DeadlineKind.values.firstWhere(
-        (k) => k.name == raw['kind'],
-        orElse: () => DeadlineKind.unset);
+      (k) => k.name == raw['kind'],
+      orElse: () => DeadlineKind.unset,
+    );
     final hours = raw['hours'];
     return DeadlineRule(
       kind: kind,
       hours: hours is int ? hours : null,
       text: raw['text'] is String ? raw['text'] as String : '',
       source: raw['source'] is String ? raw['source'] as String : '',
-      sourceDate: raw['sourceDate'] is String ? raw['sourceDate'] as String : '',
+      sourceDate: raw['sourceDate'] is String
+          ? raw['sourceDate'] as String
+          : '',
       verified: raw['verified'] == true,
     );
   }
@@ -141,12 +143,12 @@ class DeadlineRule {
   /// A safe stand-in for an unreadable rule record: unset and unverified, so it
   /// can never read as "on time".
   const DeadlineRule.unknownFallback()
-      : kind = DeadlineKind.unset,
-        hours = null,
-        text = 'Deadline not known to this tool.',
-        source = '',
-        sourceDate = '',
-        verified = false;
+    : kind = DeadlineKind.unset,
+      hours = null,
+      text = 'Deadline not known to this tool.',
+      source = '',
+      sourceDate = '',
+      verified = false;
 }
 
 /// The editable table of rules, keyed by jurisdiction and category.
@@ -159,7 +161,10 @@ class DeadlineParams {
       _rules[j]?[c] ?? const DeadlineRule.unknownFallback();
 
   DeadlineParams withRule(
-      Jurisdiction j, IncidentCategory c, DeadlineRule rule) {
+    Jurisdiction j,
+    IncidentCategory c,
+    DeadlineRule rule,
+  ) {
     final next = <Jurisdiction, Map<IncidentCategory, DeadlineRule>>{
       for (final e in _rules.entries) e.key: Map.of(e.value),
     };
@@ -168,11 +173,11 @@ class DeadlineParams {
   }
 
   Map<String, Object?> toJson() => <String, Object?>{
-        for (final j in _rules.entries)
-          j.key.code: <String, Object?>{
-            for (final c in j.value.entries) c.key.code: c.value.toJson(),
-          },
-      };
+    for (final j in _rules.entries)
+      j.key.code: <String, Object?>{
+        for (final c in j.value.entries) c.key.code: c.value.toJson(),
+      },
+  };
 
   static DeadlineParams fromJson(Object? raw) {
     final seeded = seededRules();
@@ -201,7 +206,8 @@ class DeadlineParams {
       Jurisdiction.india: <IncidentCategory, DeadlineRule>{
         IncidentCategory.death: const DeadlineRule(
           kind: DeadlineKind.immediate,
-          text: 'Report a death at once, in Form XI (OSH Central Rules, 2026). '
+          text:
+              'Report a death at once, in Form XI (OSH Central Rules, 2026). '
               'Central Rules — your State rules may differ.',
           source: oshSource,
           sourceDate: oshDate,
@@ -210,7 +216,8 @@ class DeadlineParams {
         IncidentCategory.seriousInjury: const DeadlineRule(
           kind: DeadlineKind.offsetHours,
           hours: 60,
-          text: 'Report within 12 hours after the injury has kept the worker '
+          text:
+              'Report within 12 hours after the injury has kept the worker '
               'off work for 48 hours, in Form XI (OSH Central Rules, 2026). '
               'This tool assumes continuous absence from the event, so it times '
               'the deadline at 48h + 12h = 60h; adjust if absence started later.',
@@ -221,7 +228,8 @@ class DeadlineParams {
         IncidentCategory.dangerousOccurrence: const DeadlineRule(
           kind: DeadlineKind.offsetHours,
           hours: 12,
-          text: 'Report a dangerous occurrence within 12 hours '
+          text:
+              'Report a dangerous occurrence within 12 hours '
               '(OSH Central Rules, 2026). Central Rules — your State may differ.',
           source: oshSource,
           sourceDate: oshDate,
@@ -229,7 +237,8 @@ class DeadlineParams {
         ),
         IncidentCategory.minorInjury: const DeadlineRule(
           kind: DeadlineKind.none,
-          text: 'No notice deadline is seeded for a minor/first-aid injury. '
+          text:
+              'No notice deadline is seeded for a minor/first-aid injury. '
               'Keep it in the register and confirm your State rules.',
           source: '',
           sourceDate: '',
@@ -237,7 +246,8 @@ class DeadlineParams {
         ),
         IncidentCategory.other: const DeadlineRule(
           kind: DeadlineKind.none,
-          text: 'No notice deadline is seeded for this category. Confirm your '
+          text:
+              'No notice deadline is seeded for this category. Confirm your '
               'State rules and set one if needed.',
           source: '',
           sourceDate: '',
@@ -248,7 +258,8 @@ class DeadlineParams {
         for (final c in IncidentCategory.values)
           c: const DeadlineRule(
             kind: DeadlineKind.unset,
-            text: 'Accident-report deadlines under DO 252-25 were not confirmed '
+            text:
+                'Accident-report deadlines under DO 252-25 were not confirmed '
                 'when this tool was built. Look up the current rule and enter '
                 'it here before relying on any deadline.',
             source: '',
@@ -318,11 +329,17 @@ DeadlineAssessment assessDeadline({
 
   if (rule.kind == DeadlineKind.unset) {
     return DeadlineAssessment(
-        status: DeadlineStatus.needsRule, rule: rule, draft: true);
+      status: DeadlineStatus.needsRule,
+      rule: rule,
+      draft: true,
+    );
   }
   if (rule.kind == DeadlineKind.none) {
     return DeadlineAssessment(
-        status: DeadlineStatus.noDeadline, rule: rule, draft: draft);
+      status: DeadlineStatus.noDeadline,
+      rule: rule,
+      draft: draft,
+    );
   }
 
   final DateTime deadline = rule.kind == DeadlineKind.immediate

@@ -7,8 +7,7 @@ void main() {
 
   group('India seeded rules (verified) compute the right deadline', () {
     test('death is reportable immediately', () {
-      final rule =
-          params.ruleFor(Jurisdiction.india, IncidentCategory.death);
+      final rule = params.ruleFor(Jurisdiction.india, IncidentCategory.death);
       final a = assessDeadline(
         occurredAt: occurred,
         rule: rule,
@@ -23,7 +22,9 @@ void main() {
 
     test('dangerous occurrence is due 12 hours after the event', () {
       final rule = params.ruleFor(
-          Jurisdiction.india, IncidentCategory.dangerousOccurrence);
+        Jurisdiction.india,
+        IncidentCategory.dangerousOccurrence,
+      );
       final a = assessDeadline(
         occurredAt: occurred,
         rule: rule,
@@ -35,8 +36,10 @@ void main() {
     });
 
     test('serious injury is due at 48h + 12h = 60h after the event', () {
-      final rule =
-          params.ruleFor(Jurisdiction.india, IncidentCategory.seriousInjury);
+      final rule = params.ruleFor(
+        Jurisdiction.india,
+        IncidentCategory.seriousInjury,
+      );
       final a = assessDeadline(
         occurredAt: occurred,
         rule: rule,
@@ -51,7 +54,9 @@ void main() {
 
   group('reporting status', () {
     final rule = params.ruleFor(
-        Jurisdiction.india, IncidentCategory.dangerousOccurrence);
+      Jurisdiction.india,
+      IncidentCategory.dangerousOccurrence,
+    );
     // deadline = 2026-06-01 20:00
 
     test('reported before the deadline is on time', () {
@@ -93,8 +98,11 @@ void main() {
           rule: params.ruleFor(Jurisdiction.philippines, c),
           now: DateTime(2027, 1, 1),
         );
-        expect(a.status, DeadlineStatus.needsRule,
-            reason: 'PH $c must not get an invented deadline');
+        expect(
+          a.status,
+          DeadlineStatus.needsRule,
+          reason: 'PH $c must not get an invented deadline',
+        );
         expect(a.draft, isTrue);
         expect(a.deadline, isNull);
       }
@@ -110,7 +118,10 @@ void main() {
         verified: false,
       );
       final a = assessDeadline(
-          occurredAt: occurred, rule: unverified, now: occurred);
+        occurredAt: occurred,
+        rule: unverified,
+        now: occurred,
+      );
       expect(a.draft, isTrue);
       expect(a.deadline, DateTime(2026, 6, 1, 20, 0));
     });

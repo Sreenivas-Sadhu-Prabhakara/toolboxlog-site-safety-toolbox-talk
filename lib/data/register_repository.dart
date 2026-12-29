@@ -6,16 +6,9 @@ import '../domain/register.dart';
 
 /// The result of trying to open the saved register.
 class LoadResult {
-  const LoadResult.fresh()
-      : register = null,
-        damaged = false,
-        message = null;
-  const LoadResult.loaded(this.register)
-      : damaged = false,
-        message = null;
-  const LoadResult.damaged(this.message)
-      : register = null,
-        damaged = true;
+  const LoadResult.fresh() : register = null, damaged = false, message = null;
+  const LoadResult.loaded(this.register) : damaged = false, message = null;
+  const LoadResult.damaged(this.message) : register = null, damaged = true;
 
   /// The register when it opened cleanly, else `null`.
   final Register? register;
@@ -51,8 +44,9 @@ class RegisterRepository {
       return LoadResult.loaded(Register.fromJson(jsonDecode(raw)));
     } on FormatException catch (e) {
       return LoadResult.damaged(
-          'The saved register could not be read (${e.message}). Your data has '
-          'not been changed. Copy the file out before starting over.');
+        'The saved register could not be read (${e.message}). Your data has '
+        'not been changed. Copy the file out before starting over.',
+      );
     }
   }
 

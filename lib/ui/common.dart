@@ -12,14 +12,19 @@ String fmtDateTime(DateTime t) =>
 
 /// A short label and colour for a deadline status.
 ({String label, Color color}) statusLabel(
-    DeadlineAssessment a, ColorScheme scheme) {
+  DeadlineAssessment a,
+  ColorScheme scheme,
+) {
   switch (a.status) {
     case DeadlineStatus.needsRule:
       return (label: 'DEADLINE NOT SET', color: AppTheme.draftInk);
     case DeadlineStatus.noDeadline:
       return (label: 'no notice deadline', color: scheme.onSurfaceVariant);
     case DeadlineStatus.due:
-      return (label: 'due ${fmtDateTime(a.deadline!)}', color: AppTheme.draftInk);
+      return (
+        label: 'due ${fmtDateTime(a.deadline!)}',
+        color: AppTheme.draftInk,
+      );
     case DeadlineStatus.overdue:
       return (label: 'OVERDUE', color: AppTheme.alertInk);
     case DeadlineStatus.reportedOnTime:
@@ -43,9 +48,14 @@ class StatusChip extends StatelessWidget {
         color: color.withValues(alpha: 0.14),
         borderRadius: BorderRadius.circular(999),
       ),
-      child: Text(text,
-          style: TextStyle(
-              color: color, fontWeight: FontWeight.w700, fontSize: 13)),
+      child: Text(
+        text,
+        style: TextStyle(
+          color: color,
+          fontWeight: FontWeight.w700,
+          fontSize: 13,
+        ),
+      ),
     );
   }
 }
@@ -62,8 +72,10 @@ class EmptyNote extends StatelessWidget {
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
-        child: Text(text,
-            style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 15)),
+        child: Text(
+          text,
+          style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 15),
+        ),
       ),
     );
   }
@@ -82,8 +94,8 @@ class SectionTitle extends StatelessWidget {
       child: Row(
         children: [
           Expanded(
-              child: Text(text,
-                  style: Theme.of(context).textTheme.titleMedium)),
+            child: Text(text, style: Theme.of(context).textTheme.titleMedium),
+          ),
           ?trailing,
         ],
       ),
@@ -105,7 +117,10 @@ Future<DateTime?> pickDate(BuildContext context, {DateTime? initial}) {
 
 /// Picks a date and time for an incident (when it happened), again anchored to
 /// the moment of entry.
-Future<DateTime?> pickDateTime(BuildContext context, {DateTime? initial}) async {
+Future<DateTime?> pickDateTime(
+  BuildContext context, {
+  DateTime? initial,
+}) async {
   final now = DateTime.now();
   final date = await showDatePicker(
     context: context,

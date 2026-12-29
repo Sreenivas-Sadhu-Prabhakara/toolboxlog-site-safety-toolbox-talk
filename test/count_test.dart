@@ -22,13 +22,14 @@ void main() {
       expect(parseCount('10,00'), isA<CountError>());
       expect(parseCount('1,0000'), isA<CountError>());
     });
-    test('a mixed grouping', () =>
-        expect(parseCount('1,00,0000'), isA<CountError>()));
+    test(
+      'a mixed grouping',
+      () => expect(parseCount('1,00,0000'), isA<CountError>()),
+    );
     test('letters', () => expect(parseCount('ten'), isA<CountError>()));
     test('empty', () => expect(parseCount(''), isA<CountError>()));
     test('zero', () => expect(parseCount('0'), isA<CountError>()));
-    test('over the cap', () =>
-        expect(parseCount('100001'), isA<CountError>()));
+    test('over the cap', () => expect(parseCount('100001'), isA<CountError>()));
   });
 
   test('a refused value never silently becomes another number', () {

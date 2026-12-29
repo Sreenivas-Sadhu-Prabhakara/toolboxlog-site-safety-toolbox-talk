@@ -32,7 +32,10 @@ List<ChainLink> buildChain(List<Map<String, Object?>> datas) {
 
 void main() {
   test('canonicalString sorts object keys so the hash is reproducible', () {
-    expect(canonicalString({'b': 1, 'a': 2}), canonicalString({'a': 2, 'b': 1}));
+    expect(
+      canonicalString({'b': 1, 'a': 2}),
+      canonicalString({'a': 2, 'b': 1}),
+    );
     expect(canonicalString(['a', 'b']) == canonicalString(['b', 'a']), isFalse);
   });
 

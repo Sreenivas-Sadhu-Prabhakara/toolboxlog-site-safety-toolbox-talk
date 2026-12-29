@@ -32,7 +32,8 @@ class OverviewScreen extends StatelessWidget {
         if (!store.isPersistent)
           const _Banner(
             color: AppTheme.draftInk,
-            text: 'This device would not give the app storage. The register '
+            text:
+                'This device would not give the app storage. The register '
                 'works but cannot be kept — copy the file out before closing.',
           ),
         _IntegrityBanner(intact: summary.chainIntact),
@@ -43,33 +44,40 @@ class OverviewScreen extends StatelessWidget {
               : store.register.projectName,
           style: Theme.of(context).textTheme.headlineMedium,
         ),
-        Text(store.register.jurisdiction.label,
-            style: TextStyle(color: scheme.onSurfaceVariant)),
+        Text(
+          store.register.jurisdiction.label,
+          style: TextStyle(color: scheme.onSurfaceVariant),
+        ),
         _gap(),
         if (summary.isEmpty)
           const EmptyNote(
-              'Nothing recorded yet. This is not evidence of a safe site — it '
-              'means the register is empty. Start by adding your workers.')
+            'Nothing recorded yet. This is not evidence of a safe site — it '
+            'means the register is empty. Start by adding your workers.',
+          )
         else
           _SummaryGrid(summary: summary),
         _gap(8),
         const SectionTitle('Record'),
         _ActionTile(
-            icon: Icons.groups_outlined,
-            label: 'Toolbox talk',
-            onTap: () => _push(context, const ToolboxTalkPage())),
+          icon: Icons.groups_outlined,
+          label: 'Toolbox talk',
+          onTap: () => _push(context, const ToolboxTalkPage()),
+        ),
         _ActionTile(
-            icon: Icons.shield_outlined,
-            label: 'Issue PPE',
-            onTap: () => _push(context, const PpeIssuePage())),
+          icon: Icons.shield_outlined,
+          label: 'Issue PPE',
+          onTap: () => _push(context, const PpeIssuePage()),
+        ),
         _ActionTile(
-            icon: Icons.school_outlined,
-            label: 'Safety induction',
-            onTap: () => _push(context, const InductionPage())),
+          icon: Icons.school_outlined,
+          label: 'Safety induction',
+          onTap: () => _push(context, const InductionPage()),
+        ),
         _ActionTile(
-            icon: Icons.report_gmailerrorred_outlined,
-            label: 'Near-miss',
-            onTap: () => _push(context, const NearMissPage())),
+          icon: Icons.report_gmailerrorred_outlined,
+          label: 'Near-miss',
+          onTap: () => _push(context, const NearMissPage()),
+        ),
       ],
     );
   }
@@ -96,43 +104,47 @@ class _SummaryGrid extends StatelessWidget {
         for (var i = 0; i < tiles.length; i += 2)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
-            child: Row(children: [
-              Expanded(child: tiles[i]),
-              const SizedBox(width: 12),
-              Expanded(
-                  child: i + 1 < tiles.length
-                      ? tiles[i + 1]
-                      : const SizedBox()),
-            ]),
+            child: Row(
+              children: [
+                Expanded(child: tiles[i]),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: i + 1 < tiles.length ? tiles[i + 1] : const SizedBox(),
+                ),
+              ],
+            ),
           ),
-        if (summary.incidents > 0)
-          _IncidentTallies(summary: summary),
+        if (summary.incidents > 0) _IncidentTallies(summary: summary),
       ],
     );
   }
 
-  Widget _stat(String label, String value) => Builder(builder: (context) {
-        final scheme = Theme.of(context).colorScheme;
-        return Container(
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            color: scheme.surfaceContainerHighest,
-            borderRadius: BorderRadius.circular(14),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(label,
-                  style:
-                      TextStyle(fontSize: 14, color: scheme.onSurfaceVariant)),
-              const SizedBox(height: 6),
-              Text(value,
-                  style: const TextStyle(
-                      fontSize: 26, fontWeight: FontWeight.w700)),
-            ],
-          ),
-        );
-      });
+  Widget _stat(String label, String value) => Builder(
+    builder: (context) {
+      final scheme = Theme.of(context).colorScheme;
+      return Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: scheme.surfaceContainerHighest,
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              label,
+              style: TextStyle(fontSize: 14, color: scheme.onSurfaceVariant),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              value,
+              style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w700),
+            ),
+          ],
+        ),
+      );
+    },
+  );
 }
 
 class _IncidentTallies extends StatelessWidget {
@@ -141,26 +153,36 @@ class _IncidentTallies extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Wrap(spacing: 8, runSpacing: 8, children: [
-      if (summary.incidentsOverdue > 0)
-        StatusChip(
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        if (summary.incidentsOverdue > 0)
+          StatusChip(
             text: '${summary.incidentsOverdue} overdue',
-            color: AppTheme.alertInk),
-      if (summary.incidentsReported > 0)
-        StatusChip(
+            color: AppTheme.alertInk,
+          ),
+        if (summary.incidentsReported > 0)
+          StatusChip(
             text: '${summary.incidentsReported} reported',
-            color: AppTheme.okInk),
-      if (summary.incidentsDraft > 0)
-        StatusChip(
+            color: AppTheme.okInk,
+          ),
+        if (summary.incidentsDraft > 0)
+          StatusChip(
             text: '${summary.incidentsDraft} need a rule (DRAFT)',
-            color: AppTheme.draftInk),
-    ]);
+            color: AppTheme.draftInk,
+          ),
+      ],
+    );
   }
 }
 
 class _ActionTile extends StatelessWidget {
-  const _ActionTile(
-      {required this.icon, required this.label, required this.onTap});
+  const _ActionTile({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
   final IconData icon;
   final String label;
   final VoidCallback onTap;
@@ -202,31 +224,37 @@ class WorkersScreen extends StatelessWidget {
         if (workers.isEmpty)
           const EmptyNote('No workers on the roster yet.')
         else
-          ...workers.map((w) => Card(
-                child: ListTile(
-                  title: Text(w.name),
-                  subtitle: Text([
+          ...workers.map(
+            (w) => Card(
+              child: ListTile(
+                title: Text(w.name),
+                subtitle: Text(
+                  [
                     if (w.trade.isNotEmpty) w.trade,
                     if (w.idRef.isNotEmpty) 'ID ${w.idRef}',
-                  ].join(' · ')),
-                  trailing: const Icon(Icons.edit_outlined),
-                  onTap: () => _push(
-                      context,
-                      AddWorkerPage(
-                        editId: w.workerId,
-                        initialName: w.name,
-                        initialTrade: w.trade,
-                        initialIdRef: w.idRef,
-                      )),
+                  ].join(' · '),
                 ),
-              )),
+                trailing: const Icon(Icons.edit_outlined),
+                onTap: () => _push(
+                  context,
+                  AddWorkerPage(
+                    editId: w.workerId,
+                    initialName: w.name,
+                    initialTrade: w.trade,
+                    initialIdRef: w.idRef,
+                  ),
+                ),
+              ),
+            ),
+          ),
         _gap(),
         Text(
           'A correction keeps the worker\'s place in the register: the old '
           'details stay in the log, the new ones apply from now.',
           style: TextStyle(
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
-              fontSize: 13),
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+            fontSize: 13,
+          ),
         ),
       ],
     );
@@ -263,43 +291,56 @@ class IncidentsScreen extends StatelessWidget {
         const SectionTitle('Incidents'),
         if (incidents.isEmpty)
           const EmptyNote(
-              'No incidents recorded. This is not a statement that none '
-              'occurred — only that none has been logged here.')
+            'No incidents recorded. This is not a statement that none '
+            'occurred — only that none has been logged here.',
+          )
         else
-          ...incidents.map((i) => _IncidentCard(
-              incident: i, assessment: state.assess(i), state: state)),
+          ...incidents.map(
+            (i) => _IncidentCard(
+              incident: i,
+              assessment: state.assess(i),
+              state: state,
+            ),
+          ),
         _gap(),
         const SectionTitle('Near-misses'),
         if (nearMisses.isEmpty)
           const EmptyNote('No near-misses recorded yet.')
         else
-          ...nearMisses.map((n) => Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(14),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(fmtDateTime(n.occurredAt),
-                          style: TextStyle(color: scheme.onSurfaceVariant)),
-                      const SizedBox(height: 4),
-                      Text(n.description),
-                      if (n.location.isNotEmpty)
-                        Text('at ${n.location}',
-                            style: TextStyle(color: scheme.onSurfaceVariant)),
-                    ],
-                  ),
+          ...nearMisses.map(
+            (n) => Card(
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      fmtDateTime(n.occurredAt),
+                      style: TextStyle(color: scheme.onSurfaceVariant),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(n.description),
+                    if (n.location.isNotEmpty)
+                      Text(
+                        'at ${n.location}',
+                        style: TextStyle(color: scheme.onSurfaceVariant),
+                      ),
+                  ],
                 ),
-              )),
+              ),
+            ),
+          ),
       ],
     );
   }
 }
 
 class _IncidentCard extends StatelessWidget {
-  const _IncidentCard(
-      {required this.incident,
-      required this.assessment,
-      required this.state});
+  const _IncidentCard({
+    required this.incident,
+    required this.assessment,
+    required this.state,
+  });
   final Incident incident;
   final DeadlineAssessment assessment;
   final RegisterState state;
@@ -317,36 +358,51 @@ class _IncidentCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Wrap(spacing: 8, runSpacing: 8, children: [
-              StatusChip(text: s.label, color: s.color),
-              if (assessment.draft)
-                const StatusChip(text: 'DRAFT', color: AppTheme.draftInk),
-            ]),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                StatusChip(text: s.label, color: s.color),
+                if (assessment.draft)
+                  const StatusChip(text: 'DRAFT', color: AppTheme.draftInk),
+              ],
+            ),
             const SizedBox(height: 8),
-            Text('${incident.category.label} · ${fmtDateTime(incident.occurredAt)}',
-                style: const TextStyle(fontWeight: FontWeight.w700)),
+            Text(
+              '${incident.category.label} · ${fmtDateTime(incident.occurredAt)}',
+              style: const TextStyle(fontWeight: FontWeight.w700),
+            ),
             const SizedBox(height: 4),
             Text(incident.description),
             if (incident.location.isNotEmpty)
-              Text('at ${incident.location}',
-                  style: TextStyle(color: scheme.onSurfaceVariant)),
+              Text(
+                'at ${incident.location}',
+                style: TextStyle(color: scheme.onSurfaceVariant),
+              ),
             const SizedBox(height: 8),
-            Text('Rule: ${assessment.rule.text}',
-                style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant)),
+            Text(
+              'Rule: ${assessment.rule.text}',
+              style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant),
+            ),
             if (report != null) ...[
               const SizedBox(height: 8),
               Text(
-                  'Reported ${fmtDateTime(report.reportedAt)}'
-                  '${report.formRef.isEmpty ? '' : ' · ${report.formRef}'}',
-                  style: const TextStyle(
-                      color: AppTheme.okInk, fontWeight: FontWeight.w600)),
+                'Reported ${fmtDateTime(report.reportedAt)}'
+                '${report.formRef.isEmpty ? '' : ' · ${report.formRef}'}',
+                style: const TextStyle(
+                  color: AppTheme.okInk,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
             ] else ...[
               const SizedBox(height: 8),
               OutlinedButton.icon(
                 onPressed: store.isDamaged
                     ? null
-                    : () => _push(context,
-                        ReportIncidentPage(incidentIndex: incident.entryIndex)),
+                    : () => _push(
+                        context,
+                        ReportIncidentPage(incidentIndex: incident.entryIndex),
+                      ),
                 icon: const Icon(Icons.assignment_turned_in_outlined),
                 label: const Text('Record a report'),
               ),
@@ -377,8 +433,11 @@ class FileScreen extends StatelessWidget {
             if (context.mounted) {
               ScaffoldMessenger.of(context)
                 ..clearSnackBars()
-                ..showSnackBar(const SnackBar(
-                    content: Text('CSHP working file copied to the clipboard.')));
+                ..showSnackBar(
+                  const SnackBar(
+                    content: Text('CSHP working file copied to the clipboard.'),
+                  ),
+                );
             }
           },
           icon: const Icon(Icons.copy_all_outlined),
@@ -389,9 +448,14 @@ class FileScreen extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.all(12),
             child: SelectionArea(
-              child: Text(text,
-                  style: const TextStyle(
-                      fontFamily: 'monospace', fontSize: 12, height: 1.4)),
+              child: Text(
+                text,
+                style: const TextStyle(
+                  fontFamily: 'monospace',
+                  fontSize: 12,
+                  height: 1.4,
+                ),
+              ),
             ),
           ),
         ),
@@ -409,8 +473,9 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
-  late final TextEditingController _project =
-      TextEditingController(text: RegisterScope.of(context).register.projectName);
+  late final TextEditingController _project = TextEditingController(
+    text: RegisterScope.of(context).register.projectName,
+  );
 
   @override
   void dispose() {
@@ -441,8 +506,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
           items: [
             for (final j in Jurisdiction.values)
               DropdownMenuItem<Jurisdiction>(
-                  value: j,
-                  child: Text(j.label, overflow: TextOverflow.ellipsis)),
+                value: j,
+                child: Text(j.label, overflow: TextOverflow.ellipsis),
+              ),
           ],
           onChanged: (j) {
             if (j != null) store.setJurisdiction(j);
@@ -459,8 +525,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
           style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 13),
         ),
         _gap(8),
-        ...IncidentCategory.values.map((c) => _RuleTile(
-            jurisdiction: store.register.jurisdiction, category: c)),
+        ...IncidentCategory.values.map(
+          (c) =>
+              _RuleTile(jurisdiction: store.register.jurisdiction, category: c),
+        ),
         _gap(),
         const SectionTitle('What this app does NOT do'),
         const _DoesNotDo(),
@@ -469,13 +537,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
         OutlinedButton.icon(
           onPressed: () => _confirmDelete(context, store),
           icon: const Icon(Icons.delete_outline, color: AppTheme.alertInk),
-          label: const Text('Delete all data on this device',
-              style: TextStyle(color: AppTheme.alertInk)),
+          label: const Text(
+            'Delete all data on this device',
+            style: TextStyle(color: AppTheme.alertInk),
+          ),
         ),
         _gap(8),
-        Text('Part of Open MSME — open-source tools for MSMEs in India and the '
-            'Philippines.',
-            style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 13)),
+        Text(
+          'Part of Open MSME — open-source tools for MSMEs in India and the '
+          'Philippines.',
+          style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 13),
+        ),
       ],
     );
   }
@@ -486,15 +558,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
       builder: (_) => AlertDialog(
         title: const Text('Delete everything?'),
         content: const Text(
-            'This erases the whole register on this device. There is no backup '
-            'and no undo. Copy the CSHP file out first if you need it.'),
+          'This erases the whole register on this device. There is no backup '
+          'and no undo. Copy the CSHP file out first if you need it.',
+        ),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(context, false),
-              child: const Text('Cancel')),
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
           FilledButton(
-              onPressed: () => Navigator.pop(context, true),
-              child: const Text('Delete')),
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Delete'),
+          ),
         ],
       ),
     );
@@ -526,9 +601,12 @@ class _RuleTile extends StatelessWidget {
           text: rule.verified ? 'verified' : 'DRAFT',
           color: rule.verified ? AppTheme.okInk : AppTheme.draftInk,
         ),
-        onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
             builder: (_) =>
-                RuleEditPage(jurisdiction: jurisdiction, category: category))),
+                RuleEditPage(jurisdiction: jurisdiction, category: category),
+          ),
+        ),
       ),
     );
   }
@@ -548,8 +626,11 @@ class _RuleTile extends StatelessWidget {
 }
 
 class RuleEditPage extends StatefulWidget {
-  const RuleEditPage(
-      {required this.jurisdiction, required this.category, super.key});
+  const RuleEditPage({
+    required this.jurisdiction,
+    required this.category,
+    super.key,
+  });
   final Jurisdiction jurisdiction;
   final IncidentCategory category;
 
@@ -566,10 +647,9 @@ class _RuleEditPageState extends State<RuleEditPage> {
   @override
   void initState() {
     super.initState();
-    _rule = RegisterScope.of(context)
-        .register
-        .params
-        .ruleFor(widget.jurisdiction, widget.category);
+    _rule = RegisterScope.of(
+      context,
+    ).register.params.ruleFor(widget.jurisdiction, widget.category);
     _hours = TextEditingController(text: _rule.hours?.toString() ?? '');
     _text = TextEditingController(text: _rule.text);
     _source = TextEditingController(text: _rule.source);
@@ -598,26 +678,32 @@ class _RuleEditPageState extends State<RuleEditPage> {
               decoration: const InputDecoration(labelText: 'Deadline type'),
               items: const [
                 DropdownMenuItem(
-                    value: DeadlineKind.immediate, child: Text('Immediate')),
+                  value: DeadlineKind.immediate,
+                  child: Text('Immediate'),
+                ),
                 DropdownMenuItem(
-                    value: DeadlineKind.offsetHours,
-                    child: Text('Within N hours')),
+                  value: DeadlineKind.offsetHours,
+                  child: Text('Within N hours'),
+                ),
                 DropdownMenuItem(
-                    value: DeadlineKind.none, child: Text('No deadline')),
+                  value: DeadlineKind.none,
+                  child: Text('No deadline'),
+                ),
                 DropdownMenuItem(
-                    value: DeadlineKind.unset,
-                    child: Text('Not set / unknown')),
+                  value: DeadlineKind.unset,
+                  child: Text('Not set / unknown'),
+                ),
               ],
-              onChanged: (k) =>
-                  setState(() => _rule = _rule.copyWith(kind: k)),
+              onChanged: (k) => setState(() => _rule = _rule.copyWith(kind: k)),
             ),
             if (_rule.kind == DeadlineKind.offsetHours) ...[
               _gap(),
               TextField(
                 controller: _hours,
                 keyboardType: TextInputType.number,
-                decoration:
-                    const InputDecoration(labelText: 'Hours after the event'),
+                decoration: const InputDecoration(
+                  labelText: 'Hours after the event',
+                ),
               ),
             ],
             _gap(),
@@ -629,8 +715,9 @@ class _RuleEditPageState extends State<RuleEditPage> {
             _gap(),
             TextField(
               controller: _source,
-              decoration:
-                  const InputDecoration(labelText: 'Source (URL or citation)'),
+              decoration: const InputDecoration(
+                labelText: 'Source (URL or citation)',
+              ),
             ),
             _gap(),
             SwitchListTile(
@@ -638,7 +725,8 @@ class _RuleEditPageState extends State<RuleEditPage> {
               value: _rule.verified,
               title: const Text('I checked this against the source'),
               subtitle: const Text(
-                  'Off = shown as DRAFT and never judged as "on time".'),
+                'Off = shown as DRAFT and never judged as "on time".',
+              ),
               onChanged: (v) =>
                   setState(() => _rule = _rule.copyWith(verified: v)),
             ),
@@ -692,9 +780,14 @@ class _DoesNotDo extends StatelessWidget {
               children: [
                 const Text('•  '),
                 Expanded(
-                    child: Text(p,
-                        style: TextStyle(
-                            color: scheme.onSurfaceVariant, fontSize: 14))),
+                  child: Text(
+                    p,
+                    style: TextStyle(
+                      color: scheme.onSurfaceVariant,
+                      fontSize: 14,
+                    ),
+                  ),
+                ),
               ],
             ),
           ),
@@ -719,8 +812,10 @@ class _Banner extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: color.withValues(alpha: 0.4)),
       ),
-      child: Text(text,
-          style: TextStyle(color: color, fontWeight: FontWeight.w600)),
+      child: Text(
+        text,
+        style: TextStyle(color: color, fontWeight: FontWeight.w600),
+      ),
     );
   }
 }
@@ -732,14 +827,17 @@ class _IntegrityBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     if (intact) {
       return const _Banner(
-          color: AppTheme.okInk,
-          text: 'Register verified — every entry matches its hash chain.');
+        color: AppTheme.okInk,
+        text: 'Register verified — every entry matches its hash chain.',
+      );
     }
     return const _Banner(
-        color: AppTheme.alertInk,
-        text: 'WARNING: the register does not verify. An entry was changed '
-            'after it was recorded. Do not rely on this register until the '
-            'change is explained.');
+      color: AppTheme.alertInk,
+      text:
+          'WARNING: the register does not verify. An entry was changed '
+          'after it was recorded. Do not rely on this register until the '
+          'change is explained.',
+    );
   }
 }
 
@@ -758,15 +856,18 @@ class _DamagedBanner extends StatelessWidget {
               builder: (_) => AlertDialog(
                 title: const Text('Start a new register?'),
                 content: const Text(
-                    'The unreadable file will be discarded and a fresh, empty '
-                    'register started. This cannot be undone.'),
+                  'The unreadable file will be discarded and a fresh, empty '
+                  'register started. This cannot be undone.',
+                ),
                 actions: [
                   TextButton(
-                      onPressed: () => Navigator.pop(context, false),
-                      child: const Text('Cancel')),
+                    onPressed: () => Navigator.pop(context, false),
+                    child: const Text('Cancel'),
+                  ),
                   FilledButton(
-                      onPressed: () => Navigator.pop(context, true),
-                      child: const Text('Start fresh')),
+                    onPressed: () => Navigator.pop(context, true),
+                    child: const Text('Start fresh'),
+                  ),
                 ],
               ),
             );

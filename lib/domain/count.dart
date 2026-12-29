@@ -29,8 +29,10 @@ Object /* int | CountError */ parseCount(String raw) {
   final String digits;
   if (s.contains(',')) {
     if (!_isWellFormedGrouping(s)) {
-      return CountError('"$s" is not a valid number. Write it like 1000 or '
-          '1,000 (or 1,00,000).');
+      return CountError(
+        '"$s" is not a valid number. Write it like 1000 or '
+        '1,000 (or 1,00,000).',
+      );
     }
     digits = s.replaceAll(',', '');
   } else {
@@ -42,8 +44,10 @@ Object /* int | CountError */ parseCount(String raw) {
   }
   final value = int.tryParse(digits);
   if (value == null || value > maxCount) {
-    return CountError('That is larger than this tool will record '
-        '(max $maxCount).');
+    return CountError(
+      'That is larger than this tool will record '
+      '(max $maxCount).',
+    );
   }
   if (value == 0) return const CountError('A quantity must be at least 1.');
   return value;

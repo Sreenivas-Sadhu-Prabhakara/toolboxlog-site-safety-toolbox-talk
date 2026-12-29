@@ -61,9 +61,10 @@ class RegisterStore extends ChangeNotifier {
   Future<void> setJurisdiction(Jurisdiction j) =>
       _commit(_register.copyWith(jurisdiction: j));
 
-  Future<void> setRule(
-          Jurisdiction j, IncidentCategory c, DeadlineRule rule) =>
-      _commit(_register.copyWith(params: _register.params.withRule(j, c, rule)));
+  Future<void> setRule(Jurisdiction j, IncidentCategory c, DeadlineRule rule) =>
+      _commit(
+        _register.copyWith(params: _register.params.withRule(j, c, rule)),
+      );
 
   /// Discards the unreadable file and starts a new register. The only way out
   /// of the damaged state, and it is destructive, so the UI confirms first.

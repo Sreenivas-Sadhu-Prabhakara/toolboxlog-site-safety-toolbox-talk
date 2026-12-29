@@ -19,31 +19,53 @@ Future<RegisterStore> freshStore() async {
 /// every screen and every list branch actually renders something.
 Future<void> seedEverything(RegisterStore store) async {
   final longAgo = DateTime(2026, 1, 1, 8, 0);
-  final rule = store.register.params
-      .ruleFor(Jurisdiction.india, IncidentCategory.dangerousOccurrence);
+  final rule = store.register.params.ruleFor(
+    Jurisdiction.india,
+    IncidentCategory.dangerousOccurrence,
+  );
   await store.setProjectName('Tower B');
   await store.add(workerEvent(workerId: 'w1', name: 'Ramu', trade: 'Mason'));
   await store.add(workerEvent(workerId: 'w2', name: 'Nena', trade: 'Helper'));
-  await store.add(toolboxTalkEvent(
-    heldOn: longAgo,
-    topic: 'Working at height',
-    conductedBy: 'Officer K',
-    attendeeIds: ['w1', 'w2'],
-    evidenceNote: 'thumbprint sheet filed',
-  ));
-  await store.add(ppeIssueEvent(
-      workerId: 'w1', item: 'Hard hat', quantity: 3, issuedOn: longAgo));
-  await store.add(inductionEvent(
-      workerId: 'w2', inductedOn: longAgo, conductedBy: 'Officer K'));
-  await store.add(nearMissEvent(
-      occurredAt: longAgo, description: 'Plank nearly fell', location: 'Bay 2'));
-  await store.add(incidentEvent(
-    occurredAt: longAgo, // well past the 12h deadline => OVERDUE
-    category: IncidentCategory.dangerousOccurrence,
-    description: 'Crane swung near a live line',
-    jurisdiction: Jurisdiction.india,
-    ruleSnapshot: rule,
-  ));
+  await store.add(
+    toolboxTalkEvent(
+      heldOn: longAgo,
+      topic: 'Working at height',
+      conductedBy: 'Officer K',
+      attendeeIds: ['w1', 'w2'],
+      evidenceNote: 'thumbprint sheet filed',
+    ),
+  );
+  await store.add(
+    ppeIssueEvent(
+      workerId: 'w1',
+      item: 'Hard hat',
+      quantity: 3,
+      issuedOn: longAgo,
+    ),
+  );
+  await store.add(
+    inductionEvent(
+      workerId: 'w2',
+      inductedOn: longAgo,
+      conductedBy: 'Officer K',
+    ),
+  );
+  await store.add(
+    nearMissEvent(
+      occurredAt: longAgo,
+      description: 'Plank nearly fell',
+      location: 'Bay 2',
+    ),
+  );
+  await store.add(
+    incidentEvent(
+      occurredAt: longAgo, // well past the 12h deadline => OVERDUE
+      category: IncidentCategory.dangerousOccurrence,
+      description: 'Crane swung near a live line',
+      jurisdiction: Jurisdiction.india,
+      ruleSnapshot: rule,
+    ),
+  );
 }
 
 Future<void> openEveryTab(WidgetTester tester) async {
@@ -60,30 +82,33 @@ Future<void> openEveryTab(WidgetTester tester) async {
 }
 
 void main() {
-  testWidgets('every screen opens with no overflow, phone size and large text',
-      (tester) async {
-    tester.view.physicalSize = const Size(390, 844);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.reset);
+  testWidgets(
+    'every screen opens with no overflow, phone size and large text',
+    (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
 
-    final store = await freshStore();
-    await seedEverything(store);
-    await tester.pumpWidget(ToolboxLogApp(store: store));
-    await tester.pumpAndSettle();
+      final store = await freshStore();
+      await seedEverything(store);
+      await tester.pumpWidget(ToolboxLogApp(store: store));
+      await tester.pumpAndSettle();
 
-    expect(find.text('Tower B'), findsOneWidget);
-    await openEveryTab(tester);
+      expect(find.text('Tower B'), findsOneWidget);
+      await openEveryTab(tester);
 
-    // Again at a large accessibility text size; an overflow throws and fails.
-    tester.platformDispatcher.textScaleFactorTestValue = 1.3;
-    addTearDown(tester.platformDispatcher.clearAllTestValues);
-    await tester.pumpWidget(ToolboxLogApp(store: store));
-    await tester.pumpAndSettle();
-    await openEveryTab(tester);
-  });
+      // Again at a large accessibility text size; an overflow throws and fails.
+      tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+      addTearDown(tester.platformDispatcher.clearAllTestValues);
+      await tester.pumpWidget(ToolboxLogApp(store: store));
+      await tester.pumpAndSettle();
+      await openEveryTab(tester);
+    },
+  );
 
-  testWidgets('the overdue incident is shown loudly, not hidden',
-      (tester) async {
+  testWidgets('the overdue incident is shown loudly, not hidden', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
@@ -99,8 +124,9 @@ void main() {
     expect(find.text('Record a report'), findsOneWidget);
   });
 
-  testWidgets('adding a worker through the UI reaches the register',
-      (tester) async {
+  testWidgets('adding a worker through the UI reaches the register', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
@@ -125,27 +151,35 @@ void main() {
     expect(find.text('Ramu'), findsOneWidget);
   });
 
-  test('the register survives a restart (save then reload the same storage)',
-      () async {
-    SharedPreferences.setMockInitialValues(<String, Object>{});
-    final prefs = await SharedPreferences.getInstance();
+  test(
+    'the register survives a restart (save then reload the same storage)',
+    () async {
+      SharedPreferences.setMockInitialValues(<String, Object>{});
+      final prefs = await SharedPreferences.getInstance();
 
-    final store = RegisterStore(RegisterRepository(prefs));
-    await store.add(workerEvent(workerId: 'w1', name: 'Ramu'));
-    await store.add(incidentEvent(
-      occurredAt: DateTime(2026, 6, 1, 8, 0),
-      category: IncidentCategory.death,
-      description: 'Fall',
-      jurisdiction: Jurisdiction.india,
-      ruleSnapshot:
-          store.register.params.ruleFor(Jurisdiction.india, IncidentCategory.death),
-    ));
+      final store = RegisterStore(RegisterRepository(prefs));
+      await store.add(workerEvent(workerId: 'w1', name: 'Ramu'));
+      await store.add(
+        incidentEvent(
+          occurredAt: DateTime(2026, 6, 1, 8, 0),
+          category: IncidentCategory.death,
+          description: 'Fall',
+          jurisdiction: Jurisdiction.india,
+          ruleSnapshot: store.register.params.ruleFor(
+            Jurisdiction.india,
+            IncidentCategory.death,
+          ),
+        ),
+      );
 
-    // A brand-new store over the same storage sees the saved register, intact.
-    final reopened = RegisterStore(RegisterRepository(prefs));
-    expect(reopened.register.entries, hasLength(2));
-    expect(reopened.register.verify().intact, isTrue);
-    expect(reopened.register.replay(DateTime.now()).incidents.single.category,
-        IncidentCategory.death);
-  });
+      // A brand-new store over the same storage sees the saved register, intact.
+      final reopened = RegisterStore(RegisterRepository(prefs));
+      expect(reopened.register.entries, hasLength(2));
+      expect(reopened.register.verify().intact, isTrue);
+      expect(
+        reopened.register.replay(DateTime.now()).incidents.single.category,
+        IncidentCategory.death,
+      );
+    },
+  );
 }

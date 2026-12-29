@@ -12,8 +12,7 @@ class RegisterScope extends InheritedNotifier<RegisterStore> {
   });
 
   static RegisterStore of(BuildContext context) {
-    final scope =
-        context.dependOnInheritedWidgetOfExactType<RegisterScope>();
+    final scope = context.dependOnInheritedWidgetOfExactType<RegisterScope>();
     assert(scope?.notifier != null, 'No RegisterScope found in context');
     return scope!.notifier!;
   }
