@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Site safety, toolbox-talk & incident register app for construction MSMEs · Open MSME</title>
+<meta name="description" content="Free offline Android and iOS app for construction contractors and site safety officers: log toolbox talks, PPE, inductions and incidents in an append-only, tamper-evident register, track statutory reporting deadlines, and compile a Construction Safety & Health Program working file. All data stays on the device.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Site safety, toolbox-talk & incident register for construction MSMEs">
+<meta property="og:description" content="An append-only, tamper-evident safety paper trail on the phone: toolbox talks, PPE, inductions, near-misses and incidents, with reporting-deadline tracking. No account, no cloud.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="dot"></span>
+      <b>Open MSME</b>
+      <span class="tag">ToolboxLog</span>
+    </a>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" data-themer type="button">Theme</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Construction &amp; contracting · India + Philippines</div>
+      <h1>Site safety, toolbox-talk &amp; incident register</h1>
+      <p class="lede">When a client audit or an accident investigation arrives, a contractor needs a safety paper trail that holds up. ToolboxLog keeps that trail on the phone: daily toolbox talks and who attended, PPE issued, inductions, near-misses and incidents &mdash; in an <strong>append-only, tamper-evident register</strong> &mdash; and tracks the statutory reporting deadline on every incident.</p>
+      <div class="who">
+        <span class="pill">Site safety officers, contractors and PMCs</span>
+        <span class="pill reg">On-device only</span>
+        <span class="pill reg">No account</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="card">
+      <div class="prose">
+        <h2>What it does</h2>
+        <p>It is the bound site register a safety officer keeps for an audit, done on a phone. You record each event as it happens &mdash; a toolbox talk with the workers who attended, PPE handed out, a worker&rsquo;s induction, a near-miss, an incident &mdash; and the app keeps them in a log that can only be <strong>added to</strong>. There is no edit and no delete: a mistake is corrected by a new entry that supersedes the old one, and the old one stays in the record, struck through, so the history can never quietly change under an auditor&rsquo;s feet.</p>
+        <p>Every entry is linked to the one before it with a <strong>SHA-256 hash chain</strong>. If anyone edits, inserts, deletes or reorders an entry in the saved file, the register stops verifying and the app names the exact entry where the chain breaks. The compiled file says, at the top, whether the chain is intact.</p>
+        <p>When you log an incident, the app reads the <strong>reporting-deadline rule</strong> in force for your jurisdiction and category, shows it to you with its source before you save, and <strong>copies that rule into the entry</strong>. From then on it counts down to the notice deadline, and marks the incident <em>within time</em>, <em>overdue</em>, <em>reported on time</em> or <em>reported late</em> &mdash; always showing the rule it used. Changing the rule table afterwards cannot change the deadline of an incident already logged.</p>
+        <p>At any time it compiles a <strong>Construction Safety &amp; Health Program working file</strong>: a plain-text document with the roster, the talks, the PPE, the inductions, the incidents and their reporting status, and the integrity result, ready to copy out and keep with your signed attendance sheets.</p>
+
+        <h2>Who it&rsquo;s for</h2>
+        <p>Site safety officers, small and mid-size contractors, and project-management consultants on construction sites in India and the Philippines &mdash; anyone who has to show a Construction Safety &amp; Health paper trail and today keeps it on scattered paper, if at all.</p>
+
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li>Add your workers to the roster once. Attendance, PPE and inductions attach to a worker on the roster, so the counts stay exact even when a name is spelled two ways &mdash; the app warns you when a new name looks like one already there.</li>
+          <li>Each day, record the toolbox talk and tick who attended. Record PPE as you issue it and inductions as you run them.</li>
+          <li>If something happens, log the incident with the time it occurred. The app shows the reporting rule and starts the clock.</li>
+          <li>When you have reported an incident through the official channel, record that here with the form number &mdash; the app never files anything itself.</li>
+          <li>Compile and copy the CSHP working file for your audit folder. Restart the app and it is all still there.</li>
+        </ol>
+
+        <h2>A worked example</h2>
+        <p class="note-inline"><strong>Made-up data, to show the shape only.</strong> A dangerous occurrence is logged on a site in India, set to the OSH (Central) Rules, with the event time <code>2026-06-01 08:00</code>. The seeded rule is &ldquo;report a dangerous occurrence within 12&nbsp;hours&rdquo;, so the app computes the notice deadline as 08:00&nbsp;+&nbsp;12h&nbsp;=&nbsp;<code>2026-06-01 20:00</code>. Before that moment the incident reads <em>NOT YET REPORTED &mdash; within time</em>; after it, with no report recorded, it reads <strong>OVERDUE</strong>. Record a report timed at or before 20:00 and it reads <em>reported on time</em>; after 20:00, <em>reported late</em>.</p>
+
+        <h2>The rules it uses</h2>
+        <p>The deadlines are <strong>editable parameters</strong>, not fixed law, each carrying the source it came from and a <em>verified</em> flag. The India defaults are seeded from the OSH (Central) Rules, 2026; the Philippine defaults are deliberately left <strong>unset</strong>, because the accident-report deadlines under Department Order 252-25 could not be confirmed when the tool was built &mdash; the app will not invent one. An unset or unverified rule produces a <strong>DRAFT</strong> result that is never shown as &ldquo;on time&rdquo;. The full table, with every source URL and the date it was checked, is in the project README.</p>
+
+        <h2>Build &amp; run</h2>
+        <p>Flutter 3.44 or newer. Connect a phone or start an emulator, and run:</p>
+<pre tabindex="0"><code>git clone https://github.com/sreenivas-sadhu-prabhakara/toolboxlog-site-safety-toolbox-talk.git
+cd toolboxlog-site-safety-toolbox-talk
+
+flutter pub get
+flutter run                 # on a connected phone or emulator
+
+flutter test                # the register, hash-chain and deadline rules
+flutter analyze
+
+flutter build apk --release # Android
+flutter build ios --release # iOS, on a Mac with Xcode</code></pre>
+
+        <h2>What it stores</h2>
+        <p>One file on the device, holding the whole register. There is no account, no server, no sync and no analytics, and the app makes no network calls at all. Because the register is only on that one device, compile and copy the CSHP file now and then as your backup &mdash; and keep your signed or thumbprinted paper attendance sheets, which are the real evidence the app points to.</p>
+      </div>
+
+      <h2>Features</h2>
+      <div class="featgrid">
+        <div class="feat">
+          <h3>Append-only register</h3>
+          <p>No edit, no delete, no back-dating. A correction is a new entry that supersedes the old one, which stays visible. Totals are replayed from the log, never a stored number that can drift.</p>
+        </div>
+        <div class="feat">
+          <h3>Tamper-evident</h3>
+          <p>A SHA-256 hash chain links every entry. Edit the saved file and the register stops verifying, naming the entry where the chain breaks.</p>
+        </div>
+        <div class="feat">
+          <h3>Deadline tracking</h3>
+          <p>Each incident snapshots its reporting rule and counts down to the notice deadline: within time, overdue, reported on time or late &mdash; always with the rule shown.</p>
+        </div>
+        <div class="feat">
+          <h3>Honest about the rules</h3>
+          <p>Deadlines are editable, sourced and dated. Unverified or unset rules are shown as DRAFT and never judged as compliant.</p>
+        </div>
+        <div class="feat">
+          <h3>Exact counts</h3>
+          <p>Attendance, PPE and inductions attach to a worker on the roster by identity, and look-alike names are flagged, so a worker is never split or double-counted.</p>
+        </div>
+        <div class="feat">
+          <h3>CSHP working file</h3>
+          <p>One plain-text document with everything on it, including the integrity result, ready to copy into your audit folder.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <p><strong>What this app does not do.</strong> It is <strong>not</strong> the prescribed government CSHP form, and the compiled file says so every time &mdash; check it against the current official form (Philippines: RA&nbsp;11058 / Department Order&nbsp;252-25, and Department Order&nbsp;13 s.1998 for construction; India: the OSH Code and your State&rsquo;s rules) before you file. Since March 2026 the Philippine CSHP must be filed online with DOLE before work starts.</p>
+        <p>It does <strong>not capture photos, thumbprints or GPS</strong>. Attendance is recorded by name from the roster; your signed or thumbprinted paper sheets remain the biometric evidence, and the app lets you note where they are filed.</p>
+        <p>It does <strong>not sync between devices</strong> and has no backend. The register lives on one device, and if that device is lost or wiped the register goes with it unless you have copied the file out.</p>
+        <p>It does <strong>not file anything</strong> with any authority and does <strong>not decide that you are compliant</strong>. It prepares your record and shows you the rule and the deadline; the report and the judgement are yours.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

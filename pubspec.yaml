@@ -1,0 +1,23 @@
+name: toolboxlog
+description: "Offline append-only site-safety register for construction MSMEs: toolbox talks, PPE, inductions and incidents, with a tamper-evident hash chain."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Each does something the app cannot do itself; see the README.
+  shared_preferences: ^2.5.6 # keeps the one local register file on the device
+  crypto: ^3.0.6             # SHA-256 for the append-only hash chain (pure Dart)
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
